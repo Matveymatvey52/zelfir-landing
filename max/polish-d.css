@@ -1,0 +1,123 @@
+/* Прокачка компьютерной версии лендинга Максима (09.12.2026). Кладётся последней, поверх его стилей.
+   Разметку и порядок блоков не трогаем: глубина вместо бледной пастели, контраст текста, объёмные кнопки, карточки с мягкой тенью,
+   живые фото в схеме ролей и на обложке ролика, тёмный подвал. Цвета ролей — его: мятный, оранжевый, фиолетовый. */
+
+/* ---------- общее ---------- */
+html{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+/* лёгкое зерно поверх всей страницы: пастель перестаёт выглядеть плоской */
+html::after{content:"";position:fixed;inset:0;z-index:2147483000;pointer-events:none;opacity:.045;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+:root:not([data-zt=light])::after{mix-blend-mode:overlay;opacity:.06}
+:root[data-zt=light]{--muted:#3D5952;--line:rgba(6,38,31,.10)}
+:root[data-zt=light] body{background:#F3F7F5;color:#06231D}
+:root[data-zt=light] body::after{background:
+  radial-gradient(780px 540px at 90% 2%,rgba(61,220,151,.30),transparent 68%),
+  radial-gradient(680px 500px at -4% 44%,rgba(139,108,240,.13),transparent 70%),
+  radial-gradient(640px 480px at 78% 98%,rgba(242,107,58,.10),transparent 70%)}
+.lead{line-height:1.55}
+:root[data-zt=light] .lead{color:#3D5952}
+
+/* ---------- кнопки ---------- */
+.btn{transition:transform .18s cubic-bezier(.2,.7,.2,1),box-shadow .22s,background-color .2s,border-color .2s,color .2s}
+.btn-mint{background:linear-gradient(180deg,#55E8AB 0%,#22C682 100%);color:#03201A;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 1px 2px rgba(3,32,26,.14),0 14px 30px -14px rgba(25,170,110,.85)}
+.btn-mint:hover{background:linear-gradient(180deg,#62EDB4 0%,#26CD88 100%);transform:translateY(-1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 1px 2px rgba(3,32,26,.14),0 18px 36px -14px rgba(25,170,110,.9)}
+.btn-mint:active{transform:translateY(0) scale(.985)}
+:root[data-zt=light] .btn-mint{box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 1px 2px rgba(3,32,26,.14),0 14px 30px -14px rgba(18,150,96,.8)}
+:root[data-zt=light] .btn-ghost{background:#fff;border-color:rgba(6,38,31,.13);box-shadow:0 1px 2px rgba(6,38,31,.05),0 10px 22px -16px rgba(6,38,31,.4)}
+:root[data-zt=light] .btn-ghost:hover{border-color:rgba(6,38,31,.3)}
+
+/* ---------- шапка ---------- */
+:root[data-zt=light] .top{background:rgba(243,247,245,.78);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);border-bottom:1px solid rgba(6,38,31,.07)}
+:root[data-zt=light] .thm{box-shadow:0 1px 2px rgba(6,38,31,.06),0 8px 18px -12px rgba(6,38,31,.35);border-color:rgba(6,38,31,.1)}
+:root[data-zt=light] .progress .seg{background:rgba(6,38,31,.09)}
+
+/* ---------- первый экран: весь в окне ноутбука ---------- */
+.hero.band{padding-top:clamp(12px,1vw,16px);padding-bottom:clamp(28px,3vw,48px)}
+.hero .kick{margin-bottom:12px}
+.hero h1{font-size:clamp(46px,5.2vw,78px)}
+:root[data-zt=light] .hero h1{color:#04211A}
+:root[data-zt=light] .hero h1 span{background:linear-gradient(96deg,#08A062 0%,#0FB59C 44%,#6B52E6 92%);-webkit-background-clip:text;background-clip:text}
+.hero .lead{font-size:17px;max-width:44em;margin-top:14px}
+.hero .roles{margin-top:18px}
+.hero .role{min-height:110px;padding:13px 16px 14px}
+.hero .search{margin-top:12px}
+.hero .shield{margin-top:12px;padding:11px 16px}
+:root[data-zt=light] .role{background:#fff;border:1px solid rgba(6,38,31,.08);box-shadow:0 1px 2px rgba(6,38,31,.05),0 20px 40px -28px rgba(6,38,31,.5)}
+:root[data-zt=light] .role::before{opacity:.32;filter:blur(32px)}
+:root[data-zt=light] .role:hover{box-shadow:0 1px 2px rgba(6,38,31,.05),0 26px 46px -26px rgba(6,38,31,.55)}
+.role .dot{box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 10px 20px -8px var(--rc)}
+:root[data-zt=light] .role small{color:#46635C;opacity:1}
+:root[data-zt=light] .hero .search{background:#fff;border-color:rgba(6,38,31,.09);box-shadow:0 1px 2px rgba(6,38,31,.05),0 16px 34px -26px rgba(6,38,31,.55)}
+:root[data-zt=light] .shield{background:linear-gradient(120deg,rgba(61,220,151,.18),rgba(255,255,255,.92) 70%);border-color:rgba(14,159,100,.22);box-shadow:0 16px 34px -28px rgba(14,159,100,.7)}
+.shield .si{box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 10px 22px -8px rgba(61,220,151,.9)}
+.hero .heroacts{margin-top:14px}
+.hero .hint{margin-top:10px}
+
+/* схема ролей: тоньше кольца, живые фото в кружках (вставляет polish-d.js), стеклянные подписи */
+:root[data-zt=light] .orbit .ring{stroke:rgba(6,38,31,.11)}
+.orbit .node text{font-family:Unbounded,Manrope,sans-serif;font-weight:700;font-size:14px;letter-spacing:-.01em}
+:root[data-zt=light] .orbit text{fill:#04211A}
+.orbit .zf-badge{stroke:#fff;stroke-width:3}
+:root:not([data-zt=light]) .orbit .zf-badge{stroke:#0A1C1B}
+.fchip{-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);border-radius:18px}
+.fchip i{border-radius:9px;box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
+:root[data-zt=light] .fchip{background:rgba(255,255,255,.84);border-color:rgba(6,38,31,.07);box-shadow:0 1px 2px rgba(6,38,31,.06),0 26px 46px -24px rgba(6,38,31,.5)}
+:root[data-zt=light] .fchip small{color:#46635C;opacity:1}
+
+/* ---------- бегущая строка: вместо плоской мятной полосы — светлая лента с мягкими краями ---------- */
+.ticker{background:linear-gradient(90deg,rgba(61,220,151,.12),rgba(139,108,240,.10) 55%,rgba(242,107,58,.08));color:var(--ink);border-block:1px solid var(--line);font-weight:700;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.ticker span::after{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#22C682;opacity:1;vertical-align:.18em;margin-left:28px}
+:root:not([data-zt=light]) .ticker{background:rgba(255,255,255,.035);color:#E8FFF5}
+
+/* ---------- «Узнаёшь себя?»: карточки плотнее и чище ---------- */
+.pc .f,.pc .b{min-height:220px;border-radius:24px}
+:root[data-zt=light] .pc .f{background:radial-gradient(280px 200px at 0% 0%,rgba(242,107,58,.12),transparent 70%),#fff;border:1px solid rgba(6,38,31,.08);box-shadow:0 1px 2px rgba(6,38,31,.05),0 22px 44px -30px rgba(6,38,31,.5)}
+:root[data-zt=light] .pc .b{background:radial-gradient(300px 220px at 0% 0%,rgba(61,220,151,.22),transparent 70%),#fff;border-color:rgba(14,159,100,.35);box-shadow:0 22px 44px -26px rgba(14,159,100,.55)}
+:root[data-zt=light] .pc .q{color:#04211A}
+:root[data-zt=light] .pother,:root[data-zt=light] .pmeter{background:#fff;box-shadow:0 1px 2px rgba(6,38,31,.04),0 18px 36px -30px rgba(6,38,31,.45)}
+
+/* ---------- «Почему ZELFIR» и «Всё в одном» ---------- */
+:root[data-zt=light] .prom .pr{background:#fff;border-color:rgba(6,38,31,.08);box-shadow:0 1px 2px rgba(6,38,31,.05),0 22px 44px -30px rgba(6,38,31,.5)}
+:root[data-zt=light] .prom .pr.main{background:radial-gradient(320px 240px at 100% 0%,rgba(61,220,151,.22),transparent 70%),#fff;border-color:rgba(14,159,100,.3)}
+:root[data-zt=light] .only{background:#fff;box-shadow:0 1px 2px rgba(6,38,31,.04),0 22px 44px -32px rgba(6,38,31,.45)}
+
+/* ---------- ролик: живое фото под обложкой вместо пустой схемы ---------- */
+.cover:not(.mini)::before{content:"";position:absolute;inset:0;z-index:-2;background:url(img/photo-1758273705438-2bb9e0eb21b7.webp) 50% 40%/cover}
+.cover:not(.mini)::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(5,28,25,.12) 0%,rgba(5,28,25,.35) 45%,rgba(5,28,25,.86) 100%)}
+.cover:not(.mini) svg.scene{opacity:0}
+.cover .play{box-shadow:0 0 0 10px rgba(61,220,151,.22),0 18px 40px -12px rgba(0,0,0,.6)}
+.cover:not(.mini) .tag{-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+:root[data-zt=light] .cover.mini{border:1px solid rgba(6,38,31,.08);box-shadow:0 1px 2px rgba(6,38,31,.05),0 18px 36px -28px rgba(6,38,31,.5)}
+
+/* ---------- пример «Твой путь», каталог, кошелёк, вопросы ---------- */
+:root[data-zt=light] .tr-l,:root[data-zt=light] .tr-r,:root[data-zt=light] .ctl2,:root[data-zt=light] .lv2,:root[data-zt=light] .faq details{border-color:rgba(6,38,31,.08);box-shadow:0 1px 2px rgba(6,38,31,.05),0 24px 48px -34px rgba(6,38,31,.5)}
+:root[data-zt=light] .wallet{box-shadow:0 30px 70px -30px rgba(15,76,68,.6)}
+:root[data-zt=light] .faq details[open]{box-shadow:0 1px 2px rgba(6,38,31,.05),0 28px 52px -30px rgba(6,38,31,.55)}
+
+/* ---------- вход по приглашению: приглашение-билет вместо пустоты в первой карточке ---------- */
+.zf-ticket{position:relative;margin:6px 0 2px;padding:18px 20px;border-radius:20px;color:#E8FFF5;overflow:hidden;isolation:isolate;
+  background:radial-gradient(260px 160px at 100% 0%,rgba(61,220,151,.45),transparent 65%),linear-gradient(150deg,#0F4C44,#06231E);box-shadow:0 22px 44px -26px rgba(6,38,31,.7)}
+.zf-ticket::before,.zf-ticket::after{content:"";position:absolute;top:50%;width:22px;height:22px;margin-top:-11px;border-radius:50%;background:var(--surface)}
+.zf-ticket::before{left:-11px}.zf-ticket::after{right:-11px}
+.zf-ticket small{display:block;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#7FF0BE}
+.zf-ticket b{display:block;font:700 30px/1.1 Unbounded,sans-serif;letter-spacing:.02em;margin:8px 0 6px}
+.zf-ticket span{font-size:14px;opacity:.8}
+:root[data-zt=light] .door{background:#fff;border-color:rgba(6,38,31,.08);box-shadow:0 1px 2px rgba(6,38,31,.05),0 24px 48px -32px rgba(6,38,31,.5)}
+:root[data-zt=light] .door.hl{border-color:rgba(14,159,100,.4);box-shadow:0 0 0 1px rgba(14,159,100,.2),0 28px 52px -28px rgba(14,159,100,.55)}
+
+/* ---------- подвал: тёмный изумруд в обеих темах — страница заканчивается солидно ---------- */
+:root[data-zt=light] .foot{background:radial-gradient(700px 300px at 85% 0%,rgba(61,220,151,.18),transparent 70%),linear-gradient(180deg,#0D3A35,#06211D);color:#E8FFF5;border-top:0}
+:root[data-zt=light] .foot a,:root[data-zt=light] .foot p,:root[data-zt=light] .foot .legal{color:#E8FFF5}
+:root[data-zt=light] .foot .logo{color:#fff}
+
+/* окно выбора темы при первом входе — мягче */
+.intro .in-box{box-shadow:0 40px 90px -30px rgba(0,0,0,.55)}
+
+/* обложки роликов по ролям: фото людей этой роли вместо пустой схемы */
+.cover.mini .thumb>svg{opacity:0}
+.cover.mini .thumb{background:#0B2522 center/cover}
+.cover.mini[data-v=client] .thumb{background-image:linear-gradient(rgba(5,28,25,.1),rgba(5,28,25,.45)),url(img/role-client.webp)}
+.cover.mini[data-v=pro] .thumb{background-image:linear-gradient(rgba(5,28,25,.1),rgba(5,28,25,.45)),url(img/role-pro.webp)}
+.cover.mini[data-v=partner] .thumb{background-image:linear-gradient(rgba(5,28,25,.1),rgba(5,28,25,.45)),url(img/role-partner.webp)}
+/* «Знаю, кто уже в ZELFIR»: ответ знакомого под готовым сообщением */
+.zf-reply{align-self:flex-end;max-width:86%;margin-top:-2px;padding:12px 14px;border-radius:16px 16px 4px 16px;background:linear-gradient(180deg,#55E8AB,#22C682);color:#03201A;font-size:14.5px;line-height:1.4;box-shadow:0 14px 28px -18px rgba(18,150,96,.8)}
+.zf-reply b{display:block;font-size:12px;opacity:.7;margin-bottom:2px}

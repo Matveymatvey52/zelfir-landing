@@ -532,7 +532,7 @@ if __name__ == '__main__':
         os.makedirs(os.path.join(HERE, v), exist_ok=True)
         with open(os.path.join(HERE, v, 'index.html'), 'w', encoding='utf-8') as f:
             f.write(page(v))
-    with open(os.path.join(HERE, 'index.html'), 'w', encoding='utf-8') as f:
+    with open(os.path.join(HERE, 'varianty.html'), 'w', encoding='utf-8') as f:  # 09.12: корень сайта — лендинг Максима (max/build.py), прежние варианты — здесь
         f.write(chooser())
     with open(os.path.join(HERE, 'assets', 'favicon.svg'), 'w', encoding='utf-8') as f:
         f.write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#0F4C4A"/><circle cx="16" cy="16" r="6" fill="#3DDC97"/></svg>')

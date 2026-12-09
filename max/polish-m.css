@@ -1,0 +1,6 @@
+/* Прокачка телефонной версии лендинга Максима (09.12.2026). Его телефонная версия сильнее компьютерной, поэтому здесь — немного:
+   крупные фото и тексты делает сборка, а слой добавляет лёгкое зерно (без него пастель плоская) и чуть темнее серый текст в светлой теме. */
+html::after{content:"";position:fixed;inset:0;z-index:2147483000;pointer-events:none;opacity:.04;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+:root[data-theme="dark"]::after,:root:has(#thD:checked)::after{mix-blend-mode:overlay;opacity:.06}
+:root:not([data-theme="dark"]){--muted:#3F5B54}
+:root:has(#thL:checked){--muted:#3F5B54}
