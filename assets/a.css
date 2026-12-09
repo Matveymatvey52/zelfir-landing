@@ -1,0 +1,111 @@
+/* Вариант A «Резерв» (09.12.2026): тёмный изумруд, мятный свет и тёплое золото баллов.
+   Первый экран — схема Максима «три роли вокруг ZELFIR», но в центре стоит резерв: деньги идут от заказчика в резерв,
+   после приёмки — к исполнителю, тот, кто посоветовал, получает баллы. Один цикл — 9 секунд, без кнопок, которые «зовут». */
+:root{
+  --bg:#071F1C;--bg2:#0A2724;--card:#0C2724;--card2:#133430;--ink:#ECF5F0;--mu:#94AEA6;--line:rgba(186,240,216,.12);
+  --acc:#3DDC97;--acc-ink:#03201A;--em:#5FE3AA;--em2:#0E3631;--warm:#E8D6AE;
+  --pri-bg:#3DDC97;--pri-ink:#03201A;--ghost-bd:rgba(236,245,240,.24);--ghost-ink:#ECF5F0;
+  --sh:0 1px 0 rgba(255,255,255,.04) inset,0 30px 60px -36px rgba(0,0,0,.8);
+  --hd-bg:rgba(7,31,28,.72);--h1:clamp(44px,4.8vw,76px);
+}
+body{background:
+  radial-gradient(1100px 700px at 85% -10%,rgba(61,220,151,.14),transparent 60%),
+  radial-gradient(900px 600px at -10% 40%,rgba(232,214,174,.06),transparent 60%),
+  linear-gradient(180deg,#071F1C 0%,#082320 40%,#071E1B 100%)}
+::selection{background:rgba(61,220,151,.35)}
+.btn.pri{box-shadow:0 0 0 1px rgba(255,255,255,.2) inset,0 14px 30px -14px rgba(61,220,151,.7)}
+.badge{background:rgba(61,220,151,.08);border-color:rgba(61,220,151,.28);color:#CFF5E3}
+
+/* первый экран */
+.hero-a{overflow:hidden;padding:18px 0 40px}
+.hero-a h1{margin:16px 0 12px}
+.hero-a .hero-bg{position:absolute;inset:0;pointer-events:none}
+.hero-a .glow{position:absolute;border-radius:50%}
+.hero-a .g1{width:900px;height:900px;right:-220px;top:-300px;background:radial-gradient(circle,rgba(61,220,151,.22),transparent 62%)}
+.hero-a .g2{width:700px;height:700px;left:-260px;bottom:-360px;background:radial-gradient(circle,rgba(232,214,174,.10),transparent 62%)}
+.hero-a .hero-g{position:relative;display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:40px;align-items:center}
+.hero-a h1{background:linear-gradient(180deg,#F4FBF7 30%,#A9D9C4);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-a h1 .br{display:block;background:linear-gradient(90deg,#3DDC97,#B9F2D6 70%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-a .lead{color:#A9C2BA}
+.hero-a .role{background:rgba(255,255,255,.035);border-color:rgba(186,240,216,.14);min-height:116px}
+.hero-a .role-n{background:rgba(255,255,255,.08)}
+.hero-a .find{background:rgba(255,255,255,.05);border-color:rgba(186,240,216,.16)}
+.hero-a .find .btn{background:#ECF5F0;color:#071F1C;box-shadow:none}
+
+/* схема: три роли вокруг резерва */
+.orbit{pointer-events:none;position:relative;width:100%;max-width:560px;aspect-ratio:1;justify-self:center;--loop:9s}
+.ring{position:absolute;left:50%;top:50%;border-radius:50%;border:1px solid rgba(186,240,216,.12);transform:translate(-50%,-50%)}
+.r1{width:42%;height:42%;border-color:rgba(61,220,151,.28)}
+.r2{width:70%;height:70%;border-style:dashed;animation:spin 80s linear infinite}
+.r3{width:98%;height:98%;border-color:rgba(186,240,216,.07)}
+@keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.paths{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.paths path{fill:none;stroke:rgba(61,220,151,.35);stroke-width:1.4;stroke-dasharray:4 7;vector-effect:non-scaling-stroke;animation:dash 3s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-22}}
+.core{position:absolute;left:50%;top:50%;width:31%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.18),rgba(255,255,255,.02) 55%),radial-gradient(circle,#0F4A41,#0A2D29 70%);
+  border:1px solid rgba(61,220,151,.45);animation:coreGlow var(--loop) ease-in-out infinite}
+.core-l{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:rgba(61,220,151,.16);color:#7FF0BE;margin-bottom:6px}
+.core b{font:700 18px/1 var(--f-d);letter-spacing:-.01em}
+.core small{font-size:14px;color:#A9D9C4;font-variant-numeric:tabular-nums}
+@keyframes coreGlow{0%,30%,70%,100%{box-shadow:0 0 0 10px rgba(61,220,151,.06),0 0 60px rgba(61,220,151,.2),inset 0 0 30px rgba(61,220,151,.14)}38%,58%{box-shadow:0 0 0 14px rgba(61,220,151,.12),0 0 110px rgba(61,220,151,.45),inset 0 0 40px rgba(61,220,151,.3)}}
+.node{position:absolute;width:21%;display:flex;flex-direction:column;align-items:center;gap:8px;transform:translate(-50%,-50%);margin-top:4%}
+.node img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:50%;border:2px solid rgba(236,245,240,.85);box-shadow:0 0 0 6px rgba(7,31,28,.9),0 0 0 7px rgba(186,240,216,.22),0 20px 40px -12px rgba(0,0,0,.7)}
+.node figcaption{font-size:13px;font-weight:700;padding:5px 12px;border-radius:999px;background:rgba(7,31,28,.85);border:1px solid rgba(186,240,216,.18);white-space:nowrap}
+.n-c{left:19.7%;top:25%}.n-p{left:81.3%;top:28%}.n-r{left:50%;top:86.6%}
+.coin{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;z-index:3;opacity:0}
+.c1{background:#3DDC97;color:#03201A;box-shadow:0 0 0 6px rgba(61,220,151,.18),0 0 24px rgba(61,220,151,.6);animation:coinA var(--loop) cubic-bezier(.55,0,.25,1) infinite}
+.c2{background:#E8D6AE;color:#2B1F08;box-shadow:0 0 0 6px rgba(232,214,174,.16),0 0 24px rgba(232,214,174,.55);animation:coinB var(--loop) cubic-bezier(.55,0,.25,1) infinite}
+@keyframes coinA{0%{left:19.7%;top:25%;opacity:0}6%{opacity:1}30%{left:50%;top:43.5%;opacity:1}52%{left:50%;top:43.5%}74%{left:81.3%;top:28%;opacity:1}82%,100%{left:81.3%;top:28%;opacity:0}}
+@keyframes coinB{0%,72%{left:50%;top:43.5%;opacity:0}76%{opacity:1}92%{left:50%;top:86.6%;opacity:1}98%,100%{left:50%;top:86.6%;opacity:0}}
+.chip{position:absolute;z-index:4;display:flex;align-items:center;gap:10px;padding:10px 14px 10px 12px;border-radius:16px;background:rgba(12,39,36,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(186,240,216,.18);box-shadow:0 18px 40px -18px rgba(0,0,0,.8);opacity:0;transform:translateY(8px)}
+.chip .ic{color:#7FF0BE}.chip b{display:block;font-size:14px}.chip small{display:block;font-size:12px;color:#A9C2BA;white-space:nowrap}
+.ch1{left:55%;top:63%;animation:chipA var(--loop) ease infinite}
+.ch2{right:-4%;top:44%;animation:chipB var(--loop) ease infinite}
+.ch3{left:-2%;top:70%;animation:chipC var(--loop) ease infinite}
+.ch3 .ic{color:#E8D6AE}
+@keyframes chipA{0%,28%{opacity:0;transform:translateY(8px)}33%,60%{opacity:1;transform:none}66%,100%{opacity:0;transform:translateY(-6px)}}
+@keyframes chipB{0%,70%{opacity:0;transform:translateY(8px)}75%,94%{opacity:1;transform:none}99%,100%{opacity:0}}
+@keyframes chipC{0%,86%{opacity:0;transform:translateY(8px)}91%,99%{opacity:1;transform:none}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.ch1,.ch2{opacity:1;transform:none}}
+
+/* блоки на тёмном */
+.tick{background:rgba(255,255,255,.025)}
+.sec{isolation:isolate}
+.pain::before,.vid::before,.pts::before{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none}
+.pain::before{background:radial-gradient(900px 500px at 10% 30%,rgba(61,220,151,.08),transparent 60%)}
+.vid::before{background:radial-gradient(900px 600px at 90% 40%,rgba(61,220,151,.10),transparent 60%)}
+.pts::before{background:radial-gradient(900px 600px at 20% 50%,rgba(232,214,174,.08),transparent 60%)}
+.sec h2{background:linear-gradient(180deg,#F4FBF7 40%,#B6DCCB);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pc-q,.wc,.allin,.tr-b,.dm-side,.req,.psteps li,.terms,.fq,.jroles,.jb{background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015));border-color:var(--line)}
+.pc-x{background:rgba(255,120,90,.12);color:#FF9C84}
+.pc-a{background:linear-gradient(160deg,#16574C,#0D3A34);border:1px solid rgba(61,220,151,.35)}
+.wc-i,.jb-i{background:rgba(61,220,151,.12);color:#7FF0BE}
+.wc-r .wc-i{background:rgba(232,214,174,.12);color:#E8D6AE}
+.wc-tag{background:rgba(255,255,255,.07)}
+.player,.dm-main,.wallet{background:linear-gradient(160deg,#103D37,#0A2A26);border:1px solid rgba(61,220,151,.22)}
+.tr-b.on{background:rgba(61,220,151,.08)}
+.tab-in:checked+.tab{background:#ECF5F0;color:#071F1C}
+.ct{box-shadow:0 30px 60px -36px rgba(0,0,0,.85)}
+.req-f,.fl input,.msg{background:rgba(255,255,255,.04);border-color:var(--line)}
+.req-ex button{background:rgba(255,255,255,.05);border-color:var(--line)}
+.jc input:checked+span{background:#ECF5F0;color:#071F1C}
+.psteps li::before{background:rgba(232,214,174,.14);color:#E8D6AE}
+.ft{background:rgba(0,0,0,.16)}
+.dm-steps li.on{background:rgba(255,255,255,.06)}
+.dm-steps li.on::before{border-color:#ECF5F0}
+
+/* телефон */
+@media (max-width:860px){
+  .hero-a{padding:14px 0 30px}
+  .hero-a .hero-g{display:flex;flex-direction:column;align-items:stretch;gap:0}
+  .hero-a .hero-txt{display:contents}
+  .hero-a .badge{order:1;align-self:flex-start}.hero-a h1{order:2}.hero-a .lead{order:3}
+  .hero-a .orbit{order:4;max-width:340px;margin:6px auto -6px}
+  .hero-a .roles{order:5}.hero-a .find{order:6}.hero-a .cta{order:7}
+  .hero-a .role{min-height:0}
+  .node figcaption{font-size:11px;padding:3px 8px}
+  .chip{padding:7px 10px;gap:7px;border-radius:12px}.chip b{font-size:12px}.chip small{display:none}
+  .ch1{left:50%;top:64%}.ch2{right:0;top:47%}.ch3{left:0;top:70%}
+  .core b{font-size:14px}.core small{font-size:12px}.core-l{width:34px;height:34px;border-radius:10px;margin-bottom:2px}
+}
