@@ -1,30 +1,18 @@
-/* Прокачка компьютерной версии (09.12.2026): живые фото в кружках ролей на первом экране.
-   Кружки рисует скрипт Максима и перерисовывает при каждом выборе роли, поэтому фото вставляются заново после каждой перерисовки.
-   Цвет роли остаётся кольцом вокруг фото, значок роли — в цветном кружке сбоку. */
-(function () {
-  var NS = 'http://www.w3.org/2000/svg';
-  var PH = { client: 'img/role-client.webp', pro: 'img/role-pro.webp', partner: 'img/role-partner.webp' };
-  function el(t, a) { var e = document.createElementNS(NS, t); for (var k in a) e.setAttribute(k, a[k]); return e; }
-  function apply() {
-    var nodes = document.getElementById('nodes'); if (!nodes) return;
-    var svg = nodes.ownerSVGElement, defs = svg && svg.querySelector('defs'); if (!defs) return;
-    nodes.querySelectorAll('g.node').forEach(function (g) {
-      if (g.querySelector('.zf-ph')) return;
-      var c = g.querySelector('circle.body'), k = g.getAttribute('data-role'); if (!c || !PH[k]) return;
-      var cx = +c.getAttribute('cx'), cy = +c.getAttribute('cy'), r = +c.getAttribute('r'), col = c.getAttribute('fill'), op = c.getAttribute('opacity') || '1';
-      var id = 'zfc-' + k + '-' + r;
-      if (!document.getElementById(id)) { var cp = el('clipPath', { id: id }); cp.appendChild(el('circle', { cx: cx, cy: cy, r: r - 3.5 })); defs.appendChild(cp); }
-      var im = el('image', { href: PH[k], x: cx - r, y: cy - r, width: 2 * r, height: 2 * r, preserveAspectRatio: 'xMidYMid slice', 'clip-path': 'url(#' + id + ')', 'class': 'zf-ph', opacity: op });
-      im.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', PH[k]);
-      c.parentNode.insertBefore(im, c.nextSibling);
-      var ic = im.nextElementSibling;
-      if (ic && ic.tagName.toLowerCase() === 'g') {
-        var bx = cx + r * 0.72, by = cy + r * 0.72;
-        g.insertBefore(el('circle', { cx: bx, cy: by, r: 15, fill: col, 'class': 'zf-badge', opacity: op }), ic);
-        ic.setAttribute('transform', 'translate(' + bx + ' ' + by + ') scale(.62)');
-      }
-    });
-  }
-  var n = document.getElementById('nodes');
-  if (n) { new MutationObserver(apply).observe(n, { childList: true }); apply(); }
+/* Компьютерная версия: пришёл по ссылке …?ref=КОД — страница говорит «Тебя пригласили» и оставляет один вход. */
+(function(){
+ var $=function(s){return document.querySelector(s)},inp=$('#code'),ok=$('#ok1'),d1=$('#f1').closest('.door');d1.id='zfDoor1';
+ function say(t,bad){ok.textContent=t;ok.classList.toggle('bad',!!bad)}
+ $('#f1').onsubmit=function(e){e.preventDefault();var c=zfCode(inp.value);
+  if(!inp.value.trim())return say('Вставь код или ссылку из приглашения.',1);
+  if(!c)return say('Не похоже на код. В нём 6 букв и цифр, например ZF-7K2M. Можно вставить ссылку целиком.',1);
+  if(zfGo(c))return;inp.value=c;say('Код '+c+' принят. В макете он не проверяется: на сайте здесь начнётся регистрация.')};
+ inp.addEventListener('paste',function(){setTimeout(function(){var c=zfCode(inp.value);if(c){inp.value=c;say('Взяли код из ссылки: '+c)}},0)});
+ if(!zfRef)return;
+ document.body.classList.add('zf-inv');inp.value=zfRef;$('#zfTk').textContent=zfRef;
+ $('.kick').lastChild.textContent='Тебя пригласили — вход открыт';
+ $('#join h2').textContent='Тебя пригласили в ZELFIR';$('#join .lead').textContent='Код уже на месте. Осталось зарегистрироваться — это бесплатно.';
+ d1.querySelector('h3').textContent='Приглашение уже у тебя';d1.querySelector('p').textContent='Код взяли из ссылки. Если тебя пригласил кто-то другой, впиши его код.';
+ $('#f1 .btn').textContent='Зарегистрироваться';
+ document.querySelectorAll('.bar .btn-mint,.dock .btn-mint').forEach(function(b){b.textContent='Принять приглашение'});
+ var dk=$('.dock small');if(dk)dk.textContent='Приглашение '+zfRef;
 })();

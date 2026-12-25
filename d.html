@@ -2,6 +2,15 @@
 <html lang="ru">
 <head>
 <meta name="robots" content="noindex, nofollow">
+<script>/* Код приглашения или ссылка в одном поле (24.12.2026). Код ZELFIR — 6 букв и цифр, ссылка — …/?ref=КОД.
+   zfCode('ZF-7K2M') → 'ZF7K2M'; zfCode('https://zelfir…/?ref=AB23CD') → 'AB23CD'; не похоже на код → ''. */
+function zfCode(v){v=String(v||'').trim();if(!v)return'';
+ var m=/[?&#](?:ref|invite|code)=([^&#\s]+)/i.exec(v);if(m){try{v=decodeURIComponent(m[1])}catch(e){v=m[1]}}
+ else if(/[\/.]/.test(v))return'';
+ v=v.toUpperCase().replace(/[\s_-]/g,'');return /^(?:[A-Z0-9]{6}|U\d{1,9})$/.test(v)?v:''}
+var zfRef=zfCode((/[?&]ref=[^&#]+/i.exec(location.search)||[''])[0]);
+var zfGo=function(c){if(!window.ZF_APP)return false;location.href=window.ZF_APP+'/?ref='+encodeURIComponent(c);return true};
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,minimum-scale=1,user-scalable=no,viewport-fit=cover">
 <script>(function(){var h=location.hash.replace('#','');try{if(h==='desktop'||h==='mobile')sessionStorage.setItem('zf-v',h);else if(h==='auto')sessionStorage.removeItem('zf-v')}catch(e){}var v=null;try{v=sessionStorage.getItem('zf-v')}catch(e){}var want=v||(matchMedia('(orientation: landscape) and (min-width: 1024px)').matches?'desktop':'mobile');var keep=(location.hash==='#desktop'||location.hash==='#mobile'||location.hash==='#auto')?'':location.hash;if(want!=='desktop')location.replace('m.html'+location.search+keep);var mq=matchMedia('(orientation: landscape) and (min-width: 1024px)');function chk(){var v=null;try{v=sessionStorage.getItem('zf-v')}catch(e){}var w=v||(mq.matches?'desktop':'mobile');if(w!=='desktop')location.replace('m.html'+location.search)}if(mq.addEventListener)mq.addEventListener('change',chk);else mq.addListener(chk)})()</script>
@@ -1147,11 +1156,11 @@ body.in-open{overflow:hidden}
     <div>
       <div class="loop">
         <div class="st" data-st="0"><span class="k">1</span><h3>Получаешь</h3><p>С каждой покупки людей из твоих связей. Не за регистрацию.</p></div>
-        <div class="st" data-st="1"><span class="k">2</span><h3>Тратишь</h3><p>У любого исполнителя, не только там, где заработал. От 10 до 90% цены баллами.</p></div>
+        <div class="st" data-st="1"><span class="k">2</span><h3>Тратишь</h3><p>У любого исполнителя, не только там, где заработал. До 90% цены баллами, остальное рублями.</p></div>
         <div class="st" data-st="2"><span class="k">3</span><h3>Конвертируешь</h3><p>Меняешь баллы на рубли 1 к 1.</p></div>
         <div class="st" data-st="3"><span class="k">4</span><h3>Выводишь<sup class="fn">***</sup></h3><p>На свои реквизиты по правилам программы.</p></div>
       </div>
-      <p class="wnote">Нажимай кнопки в кошельке — шаги подсвечиваются. Без баллов платишь картой или СБП, как обычно.</p>
+      <p class="wnote">Нажимай кнопки в кошельке — шаги подсвечиваются. Рубли — со счёта, картой или СБП.</p>
     </div>
   </div>
   <div class="wrap" style="display:block">
@@ -1192,18 +1201,18 @@ body.in-open{overflow:hidden}
     <h2>ZELFIR — по приглашению</h2>
     <p class="lead">Так в сервисе остаются люди, за которых кто-то готов поручиться. Выбери, как тебе удобнее войти.</p>
     <div id="youpick"></div>
-    <div class="doors">
+    <div class="doors"><div class="zf-ticket"><small>Приглашение в ZELFIR</small><b id="zfTk"></b><ul><li>Регистрация бесплатная</li><li>Один аккаунт — три роли</li><li>Деньги ждут в резерве до приёмки</li></ul></div>
       <div class="door">
         <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#3DDC97" stroke-width="2"><circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v3M21 12v2"/></svg></div>
         <h3>У меня есть код или ссылка</h3>
-        <p>Введи код из приглашения. Ссылка откроет регистрацию сама.</p><div class="zf-ticket" aria-hidden="true"><small>Приглашение в ZELFIR</small><b>ZF-7K2M</b><span>от Ани Смирновой</span></div>
-        <form id="f1"><label for="code">Код приглашения<input id="code" placeholder="ZF-4821" autocomplete="off"></label><button class="btn btn-mint">Продолжить</button><span class="ok" id="ok1"></span></form>
+        <p>Впиши код или вставь ссылку целиком — код возьмём из неё сами.</p>
+        <form id="f1"><label for="code">Код приглашения или ссылка<input id="code" placeholder="ZF-7K2M или ссылка" autocomplete="off" spellcheck="false"></label><button class="btn btn-mint">Продолжить</button><span class="ok" id="ok1"></span></form>
       </div>
       <div class="door">
         <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#3DDC97" stroke-width="2"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2 20c0-3.5 3-6 6-6s6 2.5 6 6M14 15c1-.7 2-1 3-1 2.5 0 5 2 5 5"/></svg></div>
         <h3>Знаю, кто уже в ZELFIR</h3>
         <p>Отправь знакомому готовое сообщение, и он пришлёт личную ссылку.</p>
-        <div class="quote" id="msg">Привет! Хочу в ZELFIR. Пришли мне, пожалуйста, приглашение.</div><div class="zf-reply" aria-hidden="true"><b>Аня</b>Держи приглашение: ZF-7K2M</div>
+        <div class="quote" id="msg">Привет! Хочу в ZELFIR. Пришли мне, пожалуйста, приглашение.</div>
         <form id="f2"><button class="btn btn-ghost" type="submit">Скопировать сообщение</button><span class="ok" id="ok2"></span></form>
       </div>
       <div class="door hl">
@@ -1283,6 +1292,48 @@ function drawOrbit(){
  $('#nodes').innerHTML=Object.keys(pos).map(k=>{const[x,y]=pos[k],on=role===k,r=on?46:38,ly=k==='client'?y-r-12:y+r+22;
   return `<g class="node" data-role="${k}" tabindex="-1"><circle cx="${x}" cy="${y}" r="${r+10}" fill="${R[k].c}" opacity="${on?.25:0}"/><circle class="body" cx="${x}" cy="${y}" r="${r}" fill="${R[k].c}" opacity="${role&&!on?.55:1}"/><g transform="translate(${x} ${y}) scale(${on?1.25:1})">${icons[k]}</g><text x="${x}" y="${ly}" text-anchor="middle">${R[k].n}</text></g>`}).join('');
  $$('#nodes .node').forEach(n=>n.onclick=()=>setRole(n.dataset.role,true));
+}
+
+/* Круг ролей (24.12.2026): фото едут по орбите вокруг ZELFIR. Меняется текст первого экрана — нужная роль сама
+   поднимается наверх и увеличивается; нажал на фото — роль выбрана везде; нажал ZELFIR — снова «Кто ты сегодня?».
+   Вставляется сборкой внутрь скрипта Максима сразу после его drawOrbit и заменяет только её. */
+{
+ const PH={client:'img/role-client.webp',pro:'img/role-pro.webp',partner:'img/role-partner.webp'};
+ const OFF={client:0,pro:120,partner:240},KS=Object.keys(OFF),RAD=130,CX=200,CY=200;
+ const calm=matchMedia('(prefers-reduced-motion:reduce)');
+ let A=0,V=0,T=0,cur=null,made=false,seen=true,raf=0,last=0,clock=0;const N={};
+ const near=(a,b)=>b+360*Math.round((a-b)/360);            /* ближайший поворот к тому же положению */
+ function make(){made=true;
+  const svg=$('.orbit svg');svg.setAttribute('role','group');
+  svg.querySelector('defs').insertAdjacentHTML('beforeend','<clipPath id="zfclip"><circle r="34.5"/></clipPath>');
+  $('#links').innerHTML=KS.map(k=>`<line x1="${CX}" y1="${CY}" x2="${CX}" y2="${CY}" stroke="${R[k].c}" stroke-width="2" class="flow" data-l="${k}"/>`).join('');
+  $('#nodes').innerHTML=KS.map(k=>`<g class="node" data-role="${k}"><g class="nb"><circle class="halo" r="48" fill="${R[k].c}" opacity="0"/><circle class="body" r="38" fill="${R[k].c}"/><image href="${PH[k]}" x="-38" y="-38" width="76" height="76" preserveAspectRatio="xMidYMid slice" clip-path="url(#zfclip)"/><circle class="zf-badge" cx="27" cy="27" r="15" fill="${R[k].c}"/><g transform="translate(27 27) scale(.62)">${icons[k]}</g></g><text text-anchor="middle">${R[k].n}</text></g>`).join('');
+  KS.forEach(k=>{const g=$(`#nodes [data-role=${k}]`);N[k]={g,b:g.querySelector('.nb'),t:g.querySelector('text'),h:g.querySelector('.halo'),l:$(`#links [data-l=${k}]`),s:1};
+   g.onclick=()=>setRole(k,true)});
+  const core=svg.querySelectorAll('circle.glow,circle[fill="url(#g1)"]');[...core,svg.querySelector(':scope>text')].forEach(e=>{e.classList.add('core');e.addEventListener('click',()=>setRole(null,false))});
+  new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:['data-pv','data-role']});
+  new IntersectionObserver(es=>{seen=es[es.length-1].isIntersecting;wake()}).observe(svg);
+  document.addEventListener('visibilitychange',wake);
+ }
+ function place(){KS.forEach(k=>{const n=N[k],a=(A+OFF[k]-90)*Math.PI/180,x=CX+RAD*Math.cos(a),y=CY+RAD*Math.sin(a),up=Math.sin(a)+.55;
+   n.g.setAttribute('transform',`translate(${x.toFixed(2)} ${y.toFixed(2)})`);n.b.setAttribute('transform',`scale(${n.s.toFixed(3)})`);
+   n.t.setAttribute('y',(up<0?-38*n.s-12:38*n.s+22).toFixed(1));n.t.style.opacity=Math.abs(up)<.16?Math.max(0,(Math.abs(up)-.05)/.11):'';
+   n.l.setAttribute('x2',x.toFixed(2));n.l.setAttribute('y2',y.toFixed(2))})}
+ const want=k=>cur===null?1:cur===k?1.26:.92;
+ function sync(){const k=document.body.dataset.pv||document.body.dataset.role||null;if(k===cur&&N.client.set)return;
+  if(cur===null||k!==cur)T=k?near(A,-OFF[k]):A;cur=k;N.client.set=1;
+  KS.forEach(x=>{const n=N[x];n.g.classList.toggle('off',!!k&&x!==k);n.h.setAttribute('opacity',x===k?.28:0);n.l.setAttribute('stroke-width',x===k?4:2);n.l.setAttribute('opacity',k&&x!==k?.35:.9)});
+  $('.orbit .pulse').setAttribute('stroke',k?R[k].c:'#3DDC97');
+  if(calm.matches){A=T;KS.forEach(x=>N[x].s=want(x));place()}else wake()}
+ function step(t){raf=0;let left=Math.min(.3,(t-last)/1000||0);last=t;
+  while(left>0){const dt=Math.min(.016,left);left-=dt;clock+=dt;   /* мелкими шагами: на слабом компьютере скорость та же */
+   if(cur===null)T-=9*dt;                                     /* никто не выбран — круг медленно едет */
+   const goal=cur===null?T:T+2.5*Math.sin(clock*.9);          /* выбран — встал наверх и чуть дышит */
+   V+=(20*(goal-A)-8.6*V)*dt;A+=V*dt;
+   KS.forEach(k=>{N[k].s+=(want(k)-N[k].s)*Math.min(1,dt*7)})}
+  place();wake()}
+ function wake(){if(raf||!seen||document.hidden||calm.matches)return;if(!last||performance.now()-last>400)last=performance.now();raf=requestAnimationFrame(step)}
+ drawOrbit=function(){if(!made){make();place()}sync()};
 }
 
 /* videos */
@@ -1718,6 +1769,37 @@ $('#aOut').onclick=()=>{if(W.r<=0)return;wLog('Вывод на свои рекв
 const _pay=$('#aPay').onclick;$('#aPay').onclick=()=>{convSum=0;_pay()};
 $('#wReset').onclick=()=>{W={p:3200,r:0};convSum=0;earnI=0;wLogSet(W0);$('#payR').value=0;$('#payR').dispatchEvent(new Event('input'));stOn(0);wDraw();paySync()};
 wDraw();
+/* Рубли в кошельке (24.12.2026). Максим, 09.12: «я бы тут рубли сделал: баллами только 90%, остальное рублями, а рублей у нас нет».
+   На счёте есть рубли; остаток после баллов платится со счёта, картой или СБП; списание видно в обоих балансах. */
+{
+ const R0=1000,PR=3200;let from='acc';
+ W.r=R0;W0.unshift(['Пополнение счёта картой','+1 000 ₽']);wLogSet(W0);
+ $('.wpay').insertAdjacentHTML('beforeend','<div class="wrubf"><span id="wRl">Остаток рублями</span><div class="rs" id="wFrom" role="group" aria-label="Откуда списать рубли"><button type="button" data-f="acc">Со счёта</button><button type="button" data-f="card">Картой</button><button type="button" data-f="sbp">СБП</button></div></div>');
+ $('#wRub').insertAdjacentHTML('afterend','<span class="waft" id="wAftR"></span>');
+ const parts=()=>{const p=Math.round(PR*(+$('#payR').value)/100);return{p,r:PR-p}},NM={acc:'со счёта',card:'картой',sbp:'по СБП'};
+ const enough=()=>{const x=parts();return x.p<=W.p&&(from!=='acc'||x.r<=W.r)};
+ const top=n=>{W.r+=n;wLog('Пополнение счёта картой','+'+fmt(n)+' ₽');wDraw('#wRub');paySync()};
+ drawPay=function(){const{p,r}=parts(),v=+$('#payR').value,bp=$('#payBp'),br=$('#payBr');
+  $('#payP').textContent=v+'%';bp.style.width='';br.style.width='';bp.style.flex=v?v+' 1 0':'0 0 0';br.style.flex=(100-v)+' 1 0';bp.style.minWidth=v?'96px':'0';br.style.minWidth='72px';
+  bp.textContent=v?fmt(p)+' баллов':'';br.textContent=fmt(r)+' ₽'+(v<50?' '+NM[from]:'');
+  $('#payT').innerHTML=(v?`<b>${fmt(p)} баллов</b> + `:'Без баллов: ')+`<b>${fmt(r)} ₽</b> ${NM[from]}.`;
+  $$('#wFrom button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===from))};
+ const oldHint=wHint;
+ wHint=function(){oldHint();const{p,r}=parts(),h=$('#wHint'),a=$('#wAftR'),v=+$('#payR').value;
+  if(p<=W.p&&from==='acc'&&r>W.r){h.innerHTML=`<span>На счёте ${fmt(W.r)} ₽, нужно ${fmt(r)} ₽. Добавь баллов, пополни счёт или заплати картой.</span><span class="hb2"><button type="button" id="wTop">+ Пополнить на ${fmt(Math.ceil((r-W.r)/500)*500)} ₽</button></span>`;h.classList.add('on');$('#wTop').onclick=()=>top(Math.ceil((r-W.r)/500)*500)}
+  const show=from==='acc'&&v>0;a.className='waft'+(show?' on'+(r>W.r?' neg':''):'');
+  a.innerHTML=!show?'':r>W.r?`не хватает ${fmt(r-W.r)} ₽`:`−${fmt(r)} → останется <b>${fmt(W.r-r)} ₽</b>`;$('#wRub').classList.toggle('dim',show)};
+ const oldDraw=wDraw;wDraw=function(fl){oldDraw(fl);$('#aPay').disabled=!enough()};
+ paySync=function(){const{p,r}=parts();drawPay();$('#aPayS').textContent=p?fmt(p)+' б. + '+fmt(r)+' ₽':fmt(r)+' ₽ '+NM[from];wHint();$('#aPay').disabled=!enough()};
+ $('#payR').oninput=()=>{paySync();award('pay2','Ты попробовал оплату баллами')};
+ $('#payR').addEventListener('input',()=>paySync());       /* после старых подписок кошелька */
+ $$('#wFrom button').forEach(b=>b.onclick=()=>{from=b.dataset.f;paySync()});
+ $('#aPay').onclick=()=>{if(!enough())return;const{p,r}=parts();convSum=0;W.p-=p;if(from==='acc')W.r-=r;
+  wLog('Оплачена услуга: '+(p?fmt(p)+' баллов + ':'')+fmt(r)+' ₽ '+NM[from],p?'−'+fmt(p):'−'+fmt(r)+' ₽');stOn(1);wDraw(p?'#wPts':'#wRub');paySync();award('pay',p?'Ты оплатил услугу баллами':'Ты оплатил услугу')};
+ $('#wReset').onclick=()=>{W={p:3200,r:R0};from='acc';convSum=0;earnI=0;wLogSet(W0);$('#payR').value=0;stOn(0);wDraw();paySync()};
+ wDraw();paySync();
+}
+
 
 /* catalog: leave a request (demo) */
 (function(){const f=$('#zReq');if(!f)return;const t=$('#zTxt');
@@ -1783,158 +1865,68 @@ addEventListener('hashchange',()=>{const k=location.hash.slice(1);if(R[k]&&k!==r
 })();
 </script>
 
-<style id="zf-polish">/* Прокачка компьютерной версии лендинга Максима (09.12.2026). Кладётся последней, поверх его стилей.
-   Разметку и порядок блоков не трогаем: глубина вместо бледной пастели, контраст текста, объёмные кнопки, карточки с мягкой тенью,
-   живые фото в схеме ролей и на обложке ролика, тёмный подвал. Цвета ролей — его: мятный, оранжевый, фиолетовый. */
+<style id="zf-polish">/* Компьютерная версия (24.12.2026). Максим, 22.12: «лендинги, которые я сделал, вообще не исправляй, кроме кружка».
+   Поэтому цвета, переливы, тени, размеры и блоки — его, без наших правок. Здесь только то, о чём он просил сам:
+   круг с фото, бегущая строка по ширине страницы, рубли в кошельке, вход по коду или ссылке. */
 
-/* ---------- общее ---------- */
-html{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
-/* лёгкое зерно поверх всей страницы: пастель перестаёт выглядеть плоской */
-html::after{content:"";position:fixed;inset:0;z-index:2147483000;pointer-events:none;opacity:.045;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-:root:not([data-zt=light])::after{mix-blend-mode:overlay;opacity:.06}
-:root[data-zt=light]{--muted:#3D5952;--line:rgba(6,38,31,.10)}
-:root[data-zt=light] body{background:#F3F7F5;color:#06231D}
-:root[data-zt=light] body::after{background:
-  radial-gradient(780px 540px at 90% 2%,rgba(61,220,151,.30),transparent 68%),
-  radial-gradient(680px 500px at -4% 44%,rgba(139,108,240,.13),transparent 70%),
-  radial-gradient(640px 480px at 78% 98%,rgba(242,107,58,.10),transparent 70%)}
-.lead{line-height:1.55}
-:root[data-zt=light] .lead{color:#3D5952}
+/* ---------- круг ролей: фото едут по орбите, выбранная роль встаёт наверх (orbit.js) ---------- */
+.orbit .node text{font-family:Unbounded,Manrope,sans-serif;font-weight:700;font-size:14px;letter-spacing:-.01em;transition:opacity .15s}
+.orbit .node .nb{transition:opacity .45s}
+.orbit .node .halo{transition:opacity .45s}
+.orbit .node.off .nb{opacity:.62}
+.orbit .node.off text{opacity:.62}
+.orbit .node:hover .nb{opacity:1}
+.orbit .zf-badge{stroke:#0A1C1B;stroke-width:3}
+:root[data-zt=light] .orbit .zf-badge{stroke:#fff}
+.orbit .flow{transition:opacity .45s,stroke-width .45s}
+.orbit .pulse{transition:stroke .45s}
+.orbit .core{cursor:pointer}
+.orbit .fc2{top:13%;right:-9%}
+.orbit .fc1{top:-8%;left:-9%}
+.orbit .fc3{bottom:-13%;left:-2%}
 
-/* ---------- кнопки ---------- */
-.btn{transition:transform .18s cubic-bezier(.2,.7,.2,1),box-shadow .22s,background-color .2s,border-color .2s,color .2s}
-.btn-mint{background:linear-gradient(180deg,#55E8AB 0%,#22C682 100%);color:#03201A;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 1px 2px rgba(3,32,26,.14),0 14px 30px -14px rgba(25,170,110,.85)}
-.btn-mint:hover{background:linear-gradient(180deg,#62EDB4 0%,#26CD88 100%);transform:translateY(-1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 1px 2px rgba(3,32,26,.14),0 18px 36px -14px rgba(25,170,110,.9)}
-.btn-mint:active{transform:translateY(0) scale(.985)}
-:root[data-zt=light] .btn-mint{box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 1px 2px rgba(3,32,26,.14),0 14px 30px -14px rgba(18,150,96,.8)}
-:root[data-zt=light] .btn-ghost{background:#fff;border-color:rgba(6,38,31,.13);box-shadow:0 1px 2px rgba(6,38,31,.05),0 10px 22px -16px rgba(6,38,31,.4)}
-:root[data-zt=light] .btn-ghost:hover{border-color:rgba(6,38,31,.3)}
+/* ---------- бегущая строка: не от края до края, а по ширине остального содержимого ---------- */
+.ticker{width:min(1240px,100% - 2*max(5vw,16px));margin-inline:auto;border-radius:18px}
 
-/* ---------- шапка ---------- */
-:root[data-zt=light] .top{background:rgba(243,247,245,.78);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);border-bottom:1px solid rgba(6,38,31,.07)}
-:root[data-zt=light] .thm{box-shadow:0 1px 2px rgba(6,38,31,.06),0 8px 18px -12px rgba(6,38,31,.35);border-color:rgba(6,38,31,.1)}
-:root[data-zt=light] .progress .seg{background:rgba(6,38,31,.09)}
+/* ---------- кошелёк: рубли рядом с баллами ---------- */
+.wrubf{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:10px;font-size:14px;font-weight:800}
+.wrubf .rs{display:flex;gap:6px;flex-wrap:wrap}
+.wrubf button{border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:var(--on-em);border-radius:99px;font-weight:700;font-size:13px;padding:7px 13px;min-height:34px}
+.wrubf button[aria-pressed=true]{background:#3DDC97;border-color:#3DDC97;color:#03201A}
+.wallet .waft.on{white-space:nowrap}
+.whint .hb2{display:flex;gap:8px;flex-wrap:wrap}
 
-/* ---------- первый экран: весь в окне ноутбука ---------- */
-.hero.band{padding-top:clamp(12px,1vw,16px);padding-bottom:clamp(28px,3vw,48px)}
-.hero .kick{margin-bottom:12px}
-.hero h1{font-size:clamp(46px,5.2vw,78px)}
-:root[data-zt=light] .hero h1{color:#04211A}
-:root[data-zt=light] .hero h1 span{background:linear-gradient(96deg,#08A062 0%,#0FB59C 44%,#6B52E6 92%);-webkit-background-clip:text;background-clip:text}
-.hero .lead{font-size:17px;max-width:44em;margin-top:14px}
-.hero .roles{margin-top:18px}
-.hero .role{min-height:110px;padding:13px 16px 14px}
-.hero .search{margin-top:12px}
-.hero .shield{margin-top:12px;padding:11px 16px}
-:root[data-zt=light] .role{background:#fff;border:1px solid rgba(6,38,31,.08);box-shadow:0 1px 2px rgba(6,38,31,.05),0 20px 40px -28px rgba(6,38,31,.5)}
-:root[data-zt=light] .role::before{opacity:.32;filter:blur(32px)}
-:root[data-zt=light] .role:hover{box-shadow:0 1px 2px rgba(6,38,31,.05),0 26px 46px -26px rgba(6,38,31,.55)}
-.role .dot{box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 10px 20px -8px var(--rc)}
-:root[data-zt=light] .role small{color:#46635C;opacity:1}
-:root[data-zt=light] .hero .search{background:#fff;border-color:rgba(6,38,31,.09);box-shadow:0 1px 2px rgba(6,38,31,.05),0 16px 34px -26px rgba(6,38,31,.55)}
-:root[data-zt=light] .shield{background:linear-gradient(120deg,rgba(61,220,151,.18),rgba(255,255,255,.92) 70%);border-color:rgba(14,159,100,.22);box-shadow:0 16px 34px -28px rgba(14,159,100,.7)}
-.shield .si{box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 10px 22px -8px rgba(61,220,151,.9)}
-.hero .heroacts{margin-top:14px}
-.hero .hint{margin-top:10px}
-
-/* схема ролей: тоньше кольца, живые фото в кружках (вставляет polish-d.js), стеклянные подписи */
-:root[data-zt=light] .orbit .ring{stroke:rgba(6,38,31,.11)}
-.orbit .node text{font-family:Unbounded,Manrope,sans-serif;font-weight:700;font-size:14px;letter-spacing:-.01em}
-:root[data-zt=light] .orbit text{fill:#04211A}
-.orbit .zf-badge{stroke:#fff;stroke-width:3}
-:root:not([data-zt=light]) .orbit .zf-badge{stroke:#0A1C1B}
-.fchip{-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);border-radius:18px}
-.fchip i{border-radius:9px;box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
-:root[data-zt=light] .fchip{background:rgba(255,255,255,.84);border-color:rgba(6,38,31,.07);box-shadow:0 1px 2px rgba(6,38,31,.06),0 26px 46px -24px rgba(6,38,31,.5)}
-:root[data-zt=light] .fchip small{color:#46635C;opacity:1}
-
-/* ---------- бегущая строка: вместо плоской мятной полосы — светлая лента с мягкими краями ---------- */
-.ticker{background:linear-gradient(90deg,rgba(61,220,151,.12),rgba(139,108,240,.10) 55%,rgba(242,107,58,.08));color:var(--ink);border-block:1px solid var(--line);font-weight:700;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
-.ticker span::after{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#22C682;opacity:1;vertical-align:.18em;margin-left:28px}
-:root:not([data-zt=light]) .ticker{background:rgba(255,255,255,.035);color:#E8FFF5}
-
-/* ---------- «Узнаёшь себя?»: карточки плотнее и чище ---------- */
-.pc .f,.pc .b{min-height:220px;border-radius:24px}
-:root[data-zt=light] .pc .f{background:radial-gradient(280px 200px at 0% 0%,rgba(242,107,58,.12),transparent 70%),#fff;border:1px solid rgba(6,38,31,.08);box-shadow:0 1px 2px rgba(6,38,31,.05),0 22px 44px -30px rgba(6,38,31,.5)}
-:root[data-zt=light] .pc .b{background:radial-gradient(300px 220px at 0% 0%,rgba(61,220,151,.22),transparent 70%),#fff;border-color:rgba(14,159,100,.35);box-shadow:0 22px 44px -26px rgba(14,159,100,.55)}
-:root[data-zt=light] .pc .q{color:#04211A}
-:root[data-zt=light] .pother,:root[data-zt=light] .pmeter{background:#fff;box-shadow:0 1px 2px rgba(6,38,31,.04),0 18px 36px -30px rgba(6,38,31,.45)}
-
-/* ---------- «Почему ZELFIR» и «Всё в одном» ---------- */
-:root[data-zt=light] .prom .pr{background:#fff;border-color:rgba(6,38,31,.08);box-shadow:0 1px 2px rgba(6,38,31,.05),0 22px 44px -30px rgba(6,38,31,.5)}
-:root[data-zt=light] .prom .pr.main{background:radial-gradient(320px 240px at 100% 0%,rgba(61,220,151,.22),transparent 70%),#fff;border-color:rgba(14,159,100,.3)}
-:root[data-zt=light] .only{background:#fff;box-shadow:0 1px 2px rgba(6,38,31,.04),0 22px 44px -32px rgba(6,38,31,.45)}
-
-/* ---------- ролик: живое фото под обложкой вместо пустой схемы ---------- */
-.cover:not(.mini)::before{content:"";position:absolute;inset:0;z-index:-2;background:url(img/photo-1758273705438-2bb9e0eb21b7.webp) 50% 40%/cover}
-.cover:not(.mini)::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(5,28,25,.12) 0%,rgba(5,28,25,.35) 45%,rgba(5,28,25,.86) 100%)}
-.cover:not(.mini) svg.scene{opacity:0}
-.cover .play{box-shadow:0 0 0 10px rgba(61,220,151,.22),0 18px 40px -12px rgba(0,0,0,.6)}
-.cover:not(.mini) .tag{-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-:root[data-zt=light] .cover.mini{border:1px solid rgba(6,38,31,.08);box-shadow:0 1px 2px rgba(6,38,31,.05),0 18px 36px -28px rgba(6,38,31,.5)}
-
-/* ---------- пример «Твой путь», каталог, кошелёк, вопросы ---------- */
-:root[data-zt=light] .tr-l,:root[data-zt=light] .tr-r,:root[data-zt=light] .ctl2,:root[data-zt=light] .lv2,:root[data-zt=light] .faq details{border-color:rgba(6,38,31,.08);box-shadow:0 1px 2px rgba(6,38,31,.05),0 24px 48px -34px rgba(6,38,31,.5)}
-:root[data-zt=light] .wallet{box-shadow:0 30px 70px -30px rgba(15,76,68,.6)}
-:root[data-zt=light] .faq details[open]{box-shadow:0 1px 2px rgba(6,38,31,.05),0 28px 52px -30px rgba(6,38,31,.55)}
-
-/* ---------- вход по приглашению: приглашение-билет вместо пустоты в первой карточке ---------- */
-.zf-ticket{position:relative;margin:6px 0 2px;padding:18px 20px;border-radius:20px;color:#E8FFF5;overflow:hidden;isolation:isolate;
-  background:radial-gradient(260px 160px at 100% 0%,rgba(61,220,151,.45),transparent 65%),linear-gradient(150deg,#0F4C44,#06231E);box-shadow:0 22px 44px -26px rgba(6,38,31,.7)}
-.zf-ticket::before,.zf-ticket::after{content:"";position:absolute;top:50%;width:22px;height:22px;margin-top:-11px;border-radius:50%;background:var(--surface)}
-.zf-ticket::before{left:-11px}.zf-ticket::after{right:-11px}
-.zf-ticket small{display:block;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#7FF0BE}
-.zf-ticket b{display:block;font:700 30px/1.1 Unbounded,sans-serif;letter-spacing:.02em;margin:8px 0 6px}
-.zf-ticket span{font-size:14px;opacity:.8}
-:root[data-zt=light] .door{background:#fff;border-color:rgba(6,38,31,.08);box-shadow:0 1px 2px rgba(6,38,31,.05),0 24px 48px -32px rgba(6,38,31,.5)}
-:root[data-zt=light] .door.hl{border-color:rgba(14,159,100,.4);box-shadow:0 0 0 1px rgba(14,159,100,.2),0 28px 52px -28px rgba(14,159,100,.55)}
-
-/* ---------- подвал: тёмный изумруд в обеих темах — страница заканчивается солидно ---------- */
-:root[data-zt=light] .foot{background:radial-gradient(700px 300px at 85% 0%,rgba(61,220,151,.18),transparent 70%),linear-gradient(180deg,#0D3A35,#06211D);color:#E8FFF5;border-top:0}
-:root[data-zt=light] .foot a,:root[data-zt=light] .foot p,:root[data-zt=light] .foot .legal{color:#E8FFF5}
-:root[data-zt=light] .foot .logo{color:#fff}
-
-/* окно выбора темы при первом входе — мягче */
-.intro .in-box{box-shadow:0 40px 90px -30px rgba(0,0,0,.55)}
-
-/* обложки роликов по ролям: фото людей этой роли вместо пустой схемы */
-.cover.mini .thumb>svg{opacity:0}
-.cover.mini .thumb{background:#0B2522 center/cover}
-.cover.mini[data-v=client] .thumb{background-image:linear-gradient(rgba(5,28,25,.1),rgba(5,28,25,.45)),url(img/role-client.webp)}
-.cover.mini[data-v=pro] .thumb{background-image:linear-gradient(rgba(5,28,25,.1),rgba(5,28,25,.45)),url(img/role-pro.webp)}
-.cover.mini[data-v=partner] .thumb{background-image:linear-gradient(rgba(5,28,25,.1),rgba(5,28,25,.45)),url(img/role-partner.webp)}
-/* «Знаю, кто уже в ZELFIR»: ответ знакомого под готовым сообщением */
-.zf-reply{align-self:flex-end;max-width:86%;margin-top:-2px;padding:12px 14px;border-radius:16px 16px 4px 16px;background:linear-gradient(180deg,#55E8AB,#22C682);color:#03201A;font-size:14.5px;line-height:1.4;box-shadow:0 14px 28px -18px rgba(18,150,96,.8)}
-.zf-reply b{display:block;font-size:12px;opacity:.7;margin-bottom:2px}
-</style><script>/* Прокачка компьютерной версии (09.12.2026): живые фото в кружках ролей на первом экране.
-   Кружки рисует скрипт Максима и перерисовывает при каждом выборе роли, поэтому фото вставляются заново после каждой перерисовки.
-   Цвет роли остаётся кольцом вокруг фото, значок роли — в цветном кружке сбоку. */
-(function () {
-  var NS = 'http://www.w3.org/2000/svg';
-  var PH = { client: 'img/role-client.webp', pro: 'img/role-pro.webp', partner: 'img/role-partner.webp' };
-  function el(t, a) { var e = document.createElementNS(NS, t); for (var k in a) e.setAttribute(k, a[k]); return e; }
-  function apply() {
-    var nodes = document.getElementById('nodes'); if (!nodes) return;
-    var svg = nodes.ownerSVGElement, defs = svg && svg.querySelector('defs'); if (!defs) return;
-    nodes.querySelectorAll('g.node').forEach(function (g) {
-      if (g.querySelector('.zf-ph')) return;
-      var c = g.querySelector('circle.body'), k = g.getAttribute('data-role'); if (!c || !PH[k]) return;
-      var cx = +c.getAttribute('cx'), cy = +c.getAttribute('cy'), r = +c.getAttribute('r'), col = c.getAttribute('fill'), op = c.getAttribute('opacity') || '1';
-      var id = 'zfc-' + k + '-' + r;
-      if (!document.getElementById(id)) { var cp = el('clipPath', { id: id }); cp.appendChild(el('circle', { cx: cx, cy: cy, r: r - 3.5 })); defs.appendChild(cp); }
-      var im = el('image', { href: PH[k], x: cx - r, y: cy - r, width: 2 * r, height: 2 * r, preserveAspectRatio: 'xMidYMid slice', 'clip-path': 'url(#' + id + ')', 'class': 'zf-ph', opacity: op });
-      im.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', PH[k]);
-      c.parentNode.insertBefore(im, c.nextSibling);
-      var ic = im.nextElementSibling;
-      if (ic && ic.tagName.toLowerCase() === 'g') {
-        var bx = cx + r * 0.72, by = cy + r * 0.72;
-        g.insertBefore(el('circle', { cx: bx, cy: by, r: 15, fill: col, 'class': 'zf-badge', opacity: op }), ic);
-        ic.setAttribute('transform', 'translate(' + bx + ' ' + by + ') scale(.62)');
-      }
-    });
-  }
-  var n = document.getElementById('nodes');
-  if (n) { new MutationObserver(apply).observe(n, { childList: true }); apply(); }
+/* ---------- вход по приглашению: код или ссылка в одном поле, а по ссылке — сразу «Тебя пригласили» ---------- */
+:root[data-zt=light] .door .ok{color:#0A7F50}
+:root[data-zt=light] .door .ok.bad{color:#D9480F}
+:root:not([data-zt=light]) .door .ok.bad{color:#FF9B73}
+.zf-ticket{display:none}
+body.zf-inv .zf-ticket{display:flex;flex-direction:column;justify-content:center;position:relative;padding:26px 28px;border-radius:24px;color:#E8FFF5;overflow:hidden;background:radial-gradient(360px 240px at 100% 0%,rgba(61,220,151,.45),transparent 65%),linear-gradient(150deg,#0F4C44,#06231E);border:1px solid rgba(61,220,151,.4)}
+.zf-ticket small{display:block;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#7FF0BE}
+.zf-ticket b{display:block;font:700 clamp(30px,3.4vw,46px)/1.1 Unbounded,sans-serif;letter-spacing:.02em;margin:14px 0 12px}
+.zf-ticket ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-weight:600}
+.zf-ticket li{display:flex;gap:10px;align-items:center}
+.zf-ticket li::before{content:"✓";flex:none;width:22px;height:22px;border-radius:7px;display:grid;place-items:center;background:#3DDC97;color:#03201A;font-size:13px;font-weight:800}
+body.zf-inv .join .doors{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:stretch}
+body.zf-inv .join .doors .door:not(#zfDoor1){display:none}
+body.zf-inv #zfDoor1{border-color:#3DDC97}
+</style><script>/* Компьютерная версия: пришёл по ссылке …?ref=КОД — страница говорит «Тебя пригласили» и оставляет один вход. */
+(function(){
+ var $=function(s){return document.querySelector(s)},inp=$('#code'),ok=$('#ok1'),d1=$('#f1').closest('.door');d1.id='zfDoor1';
+ function say(t,bad){ok.textContent=t;ok.classList.toggle('bad',!!bad)}
+ $('#f1').onsubmit=function(e){e.preventDefault();var c=zfCode(inp.value);
+  if(!inp.value.trim())return say('Вставь код или ссылку из приглашения.',1);
+  if(!c)return say('Не похоже на код. В нём 6 букв и цифр, например ZF-7K2M. Можно вставить ссылку целиком.',1);
+  if(zfGo(c))return;inp.value=c;say('Код '+c+' принят. В макете он не проверяется: на сайте здесь начнётся регистрация.')};
+ inp.addEventListener('paste',function(){setTimeout(function(){var c=zfCode(inp.value);if(c){inp.value=c;say('Взяли код из ссылки: '+c)}},0)});
+ if(!zfRef)return;
+ document.body.classList.add('zf-inv');inp.value=zfRef;$('#zfTk').textContent=zfRef;
+ $('.kick').lastChild.textContent='Тебя пригласили — вход открыт';
+ $('#join h2').textContent='Тебя пригласили в ZELFIR';$('#join .lead').textContent='Код уже на месте. Осталось зарегистрироваться — это бесплатно.';
+ d1.querySelector('h3').textContent='Приглашение уже у тебя';d1.querySelector('p').textContent='Код взяли из ссылки. Если тебя пригласил кто-то другой, впиши его код.';
+ $('#f1 .btn').textContent='Зарегистрироваться';
+ document.querySelectorAll('.bar .btn-mint,.dock .btn-mint').forEach(function(b){b.textContent='Принять приглашение'});
+ var dk=$('.dock small');if(dk)dk.textContent='Приглашение '+zfRef;
 })();
 </script>
 </body>

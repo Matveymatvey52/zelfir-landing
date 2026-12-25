@@ -10,7 +10,9 @@
   2) подключает его шрифты (Unbounded, Manrope) с нашего сайта вместо Google — из России Google отвечает медленно;
   3) разводит версии по адресам d.html и m.html (раньше компьютерная распаковывалась скриптом из телефонной);
   4) правит слова по встрече 04.12 (REPL);
-  5) кладёт поверх его стилей слой прокачки polish-d.css и polish-m.css.
+  5) добавляет то, о чём Максим просил 09.12 и 22.12: круг с фото (orbit.js), ленту по ширине страницы, рубли в кошельке
+     (wallet-rub.js), вход по коду или ссылке (code.js, polish-d.js, polish-m.js).
+Цвета, тени, размеры и порядок блоков — его: 22.12 он просил больше ничего на лендинге не менять.
 Запуск: python3 max/build.py → index.html (выбирает версию по экрану), d.html, m.html в корне лендинга.
 """
 import json, os, re
@@ -37,13 +39,35 @@ REPL = [
     ('1 балл = 1 ₽', '1\u00a0балл\u00a0=\u00a01\u00a0₽'),  # не рвать «1 балл = 1 ₽» по строкам
 ]
 
-# вставки в разметку компьютерной версии: только наполнение, порядок блоков прежний
+# адрес ZELFIR: впиши сюда — и «Продолжить» с кодом начнёт открывать регистрацию по приглашению (…/?ref=КОД). Пусто — макет.
+APP = os.environ.get('ZF_APP', '').rstrip('/')
+
+# вставки в файлы Максима: что найти → на что заменить. Каждое место должно встретиться ровно один раз
 INS_D = [
-    ('<p>Введи код из приглашения. Ссылка откроет регистрацию сама.</p>',
-     '<p>Введи код из приглашения. Ссылка откроет регистрацию сама.</p><div class="zf-ticket" aria-hidden="true"><small>Приглашение в ZELFIR</small><b>ZF-7K2M</b><span>от Ани Смирновой</span></div>'),
-    ('<div class="quote" id="msg">Привет! Хочу в ZELFIR. Пришли мне, пожалуйста, приглашение.</div>',
-     '<div class="quote" id="msg">Привет! Хочу в ZELFIR. Пришли мне, пожалуйста, приглашение.</div><div class="zf-reply" aria-hidden="true"><b>Аня</b>Держи приглашение: ZF-7K2M</div>'),
+    # круг ролей: наша версия кладётся сразу после его функции и заменяет только её
+    ('/* videos */\nfunction scene(k)', '%%orbit.js%%\n/* videos */\nfunction scene(k)'),
+    # рубли в кошельке — после последней версии его кошелька
+    ("stOn(0);wDraw();paySync()};\nwDraw();", "stOn(0);wDraw();paySync()};\nwDraw();\n%%wallet-rub.js%%"),
+    ('<div class="doors">', '<div class="doors"><div class="zf-ticket"><small>Приглашение в ZELFIR</small><b id="zfTk"></b><ul><li>Регистрация бесплатная</li><li>Один аккаунт — три роли</li><li>Деньги ждут в резерве до приёмки</li></ul></div>'),
+    ('<p>Введи код из приглашения. Ссылка откроет регистрацию сама.</p>', '<p>Впиши код или вставь ссылку целиком — код возьмём из неё сами.</p>'),
+    ('<label for="code">Код приглашения<input id="code" placeholder="ZF-4821" autocomplete="off"></label>',
+     '<label for="code">Код приглашения или ссылка<input id="code" placeholder="ZF-7K2M или ссылка" autocomplete="off" spellcheck="false"></label>'),
+    ('<p>У любого исполнителя, не только там, где заработал. От 10 до 90% цены баллами.</p>', '<p>У любого исполнителя, не только там, где заработал. До 90% цены баллами, остальное рублями.</p>'),
+    ('Без баллов платишь картой или СБП, как обычно.', 'Рубли — со счёта, картой или СБП.'),
 ]
+INS_M = [
+    ("const invMode=location.hash==='#invite'||q.indexOf('invite')>-1;", "const invMode=!!zfRef||location.hash==='#invite'||q.indexOf('invite')>-1;"),
+    ('<label for="code">Код приглашения</label><input id="code" placeholder="ZF-XXXX" autocomplete="off">',
+     '<label for="code">Код приглашения или ссылка</label><input id="code" placeholder="ZF-7K2M или ссылка" autocomplete="off" spellcheck="false">'),
+    ('<small>Введи код или открой ссылку</small>', '<small>Впиши код или вставь ссылку</small>'),
+    ('<p class="fine">* Пример при 20%.', '<p class="fine"><b id="parub">1 000 баллов = 1 000 ₽.</b> Баллами можно оплатить до 90% услуги, остальное — рублями.</p><p class="fine">* Пример при 20%.'),
+    ("$('pab').textContent=fmt(par.value/5);", "$('pab').textContent=fmt(par.value/5);$('parub').textContent=fmt(par.value/5)+' баллов = '+fmt(par.value/5)+' ₽.';"),
+]
+
+
+def text(name):
+    return open(os.path.join(HERE, name), encoding='utf-8').read()
+
 
 FONTS = ''.join(
     f"@font-face{{font-family:'{fam}';font-style:normal;font-weight:{w};font-display:swap;src:url(fonts/{f}-{sub}-{w}-normal.woff2) format('woff2');unicode-range:{rng}}}"
@@ -74,7 +98,7 @@ def images(s, name):
     return re.sub(r'data:image/[a-z+]+;base64,[A-Za-z0-9+/=]+', rep, s)
 
 
-def build(name, out, polish, js=None, ins=()):
+def build(name, out, polish, js, ins=()):
     s = open(os.path.join(HERE, 'orig', name + '.html'), encoding='utf-8').read()
     s = images(s, name)
     if name == 'mobile':
@@ -91,11 +115,10 @@ def build(name, out, polish, js=None, ins=()):
         s = s.replace(a, b)
     for a, b in ins:
         assert s.count(a) == 1, 'вставка не нашла место: ' + a[:40]
-        s = s.replace(a, b)
-    css = open(os.path.join(HERE, polish), encoding='utf-8').read()
-    tag = f'<style id="zf-polish">{css}</style>'
-    if js:
-        tag += '<script>' + open(os.path.join(HERE, js), encoding='utf-8').read() + '</script>'
+        s = s.replace(a, re.sub(r'%%([\w.-]+)%%', lambda m: text(m.group(1)), b))
+    # разбор кода приглашения нужен раньше скриптов страницы
+    s = s.replace('<head>', '<head>\n<script>' + (f'window.ZF_APP={json.dumps(APP)};' if APP else '') + text('code.js') + '</script>', 1)
+    tag = f'<style id="zf-polish">{text(polish)}</style><script>{text(js)}</script>'
     s = s.replace('</body>', tag + '\n</body>', 1) if '</body>' in s else s + tag
     s = s.replace('<head>', '<head>\n<meta name="robots" content="noindex, nofollow">', 1)
     with open(os.path.join(ROOT, out), 'w', encoding='utf-8') as f:
@@ -115,7 +138,7 @@ if __name__ == '__main__':
     for f in os.listdir(os.path.join(HERE, 'img')):
         shutil.copy(os.path.join(HERE, 'img', f), os.path.join(ROOT, 'img', f))
     build('desktop', 'd.html', 'polish-d.css', 'polish-d.js', INS_D)
-    build('mobile', 'm.html', 'polish-m.css')
+    build('mobile', 'm.html', 'polish-m.css', 'polish-m.js', INS_M)
     with open(os.path.join(ROOT, 'index.html'), 'w', encoding='utf-8') as f:
         f.write(INDEX)
     print('index.html — выбор версии по экрану')

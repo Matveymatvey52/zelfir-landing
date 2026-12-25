@@ -1,0 +1,39 @@
+/* Проверка лендинга: python3 -m http.server 8123 в папке landing, потом node max/t_landing.js. Снимки — в папку из SHOTS (по умолчанию временная) */
+const SH=process.env.SHOTS||require('os').tmpdir();
+const {chromium}=require('playwright');
+let ok=0,bad=0;const T=(n,c,x)=>{c?ok++:(bad++,console.log('НЕТ',n,x??''))};
+(async()=>{const b=await chromium.launch();
+const open=async(url,w,h,theme='light',opt={})=>{const c=await b.newContext({viewport:{width:w,height:h},...opt});const p=await c.newPage();p.er=[];p.on('pageerror',e=>p.er.push(e.message));p.on('console',m=>m.type()==='error'&&p.er.push(m.text()));
+ await p.goto('http://localhost:8123/'+url);await p.waitForTimeout(400);await p.locator(`[data-in=${theme}]`).click();await p.waitForTimeout(700);return p};
+const pos=p=>p.evaluate(()=>Object.fromEntries([...document.querySelectorAll('#nodes .node')].map(n=>[n.dataset.role,(n.getAttribute('transform').match(/-?[\d.]+/g)||[]).map(Number).concat(+n.querySelector('.nb').getAttribute('transform').match(/[\d.]+/)[0])])));
+const A=(async()=>{const p=await open('d.html',1512,860);
+ const p0=await pos(p);await p.waitForTimeout(900);const p1=await pos(p);T('круг едет, пока роль не выбрана',Math.hypot(p0.client[0]-p1.client[0],p0.client[1]-p1.client[1])>3,[p0,p1]);
+ for(const k of['pro','partner','client']){await p.evaluate(k=>document.querySelector(`#nodes [data-role=${k}] image`).dispatchEvent(new MouseEvent('click',{bubbles:true})),k);/* ждём по факту: при многих окнах кадров мало; потом смотрим, что роль наверху и осталась */
+  await p.waitForFunction(k=>{const n=document.querySelector(`#nodes [data-role=${k}]`),m=n.getAttribute('transform').match(/-?[\d.]+/g).map(Number);return Math.abs(m[0]-200)<8&&m[1]<73&&+n.querySelector('.nb').getAttribute('transform').match(/[\d.]+/)[0]>1.2},k,{timeout:8000,polling:60}).catch(()=>{});await p.waitForTimeout(500);const q=await pos(p);
+  T(k+' наверху',Math.abs(q[k][0]-200)<14&&q[k][1]<76,q);T(k+' крупнее',q[k][2]>1.2,q[k]);T(k+' карточка',await p.locator(`.role[data-role=${k}]`).getAttribute('aria-pressed')==='true');
+  if(k==='pro')await p.screenshot({path:SH+'/b-pro.png'})}
+ await p.evaluate(()=>document.querySelector('.orbit circle.glow').dispatchEvent(new MouseEvent('click',{bubbles:true})));await p.waitForTimeout(500);T('центр снимает роль',await p.locator('.role[aria-pressed=true]').count()===0);
+ T('ошибок нет',!p.er.length,p.er);await p.close()})();
+const B=(async()=>{const p=await open('d.html',1512,860,'dark');
+ /* роли меняются сами: ждём каждую и смотрим, что её фото поднялось наверх, пока она на экране */
+ const up=k=>p.waitForFunction(k=>{const n=document.querySelector(`#nodes [data-role=${k}]`);const m=(n.getAttribute('transform').match(/-?[\d.]+/g)||[]).map(Number);return document.body.dataset.pv===k&&Math.abs(m[0]-200)<14&&m[1]<76},k,{timeout:14000,polling:60}).then(()=>true,()=>false);
+ T('авто: заказчик наверху',await up('client'));await p.screenshot({path:SH+'/b-auto1.png'});T('авто: дальше исполнитель',await up('pro'));T('авто: дальше партнёр',await up('partner'));
+ T('ошибок нет',!p.er.length,p.er);await p.close()})();
+const C=(async()=>{const p=await open('d.html',1512,900);const tx=s=>p.locator(s).innerText();await p.locator('.wallet').scrollIntoViewIfNeeded();
+ T('рубли есть',(await tx('#wRub')).replace(/\s/g,'')==='1000₽',await tx('#wRub'));T('0% со счёта нельзя',await p.locator('#aPay').isDisabled());T('подсказка про счёт',/На счёте/.test(await tx('#wHint')));
+ await p.locator('#wFrom [data-f=card]').click();T('картой можно',!(await p.locator('#aPay').isDisabled()));await p.locator('#wFrom [data-f=acc]').click();
+ await p.locator('#payR').fill('90');await p.waitForTimeout(200);T('90%',/2\s880/.test(await tx('#wAft')),await tx('#wAft'));T('рубли после',/680/.test(await tx('#wAftR')),await tx('#wAftR'));T('подпись кнопки',/2\s880 б\. \+ 320/.test(await tx('#aPayS')),await tx('#aPayS'));await p.locator('.wallet').screenshot({path:SH+'/b-w1.png'});
+ await p.locator('#aPay').click();await p.waitForTimeout(300);T('баллы списались',(await tx('#wPts')).replace(/\s/g,'')==='320',await tx('#wPts'));T('рубли списались',(await tx('#wRub')).replace(/\s/g,'')==='680₽',await tx('#wRub'));T('в журнале',/баллов \+ 320 ₽ со счёта/.test((await tx('#wLog')).replace(/\u00a0/g,' ')),await tx('#wLog'));await p.locator('.wallet').screenshot({path:SH+'/b-w2.png'});
+ await p.locator('#payR').fill('0');await p.waitForTimeout(200);const t=p.locator('#wTop');T('кнопка пополнить',await t.count()===1);await t.click();T('после пополнения можно',!(await p.locator('#aPay').isDisabled()),await tx('#wRub'));
+ await p.locator('#wReset').click();T('сброс',(await tx('#wPts')).replace(/\s/g,'')==='3200'&&(await tx('#wRub')).replace(/\s/g,'')==='1000₽');
+ await p.locator('#aConv').click();T('обмен',(await tx('#wRub')).replace(/\s/g,'')==='2000₽');await p.locator('#aOut').click();T('вывод',(await tx('#wRub')).replace(/\s/g,'')==='0₽');
+ // код
+ const code=async v=>{await p.locator('#code').fill(v);await p.locator('#f1 .btn').click();return p.locator('#ok1').innerText()};
+ T('пусто',/Вставь код/.test(await code('')));T('мусор',/Не похоже/.test(await code('привет')));T('чужая ссылка',/Не похоже/.test(await code('https://ya.ru/x')));T('код',/ZF7K2M принят/.test(await code('zf-7k2m')));T('ссылка',/AB23CD принят/.test(await code('https://zelfir-production.up.railway.app/?ref=AB23CD')));await p.locator('#join').screenshot({path:SH+'/b-join.png'});
+ T('ошибок нет',!p.er.length,p.er);await p.close()})();
+const D=(async()=>{const p=await open('index.html?ref=AB23CD',1512,860);T('ссылка: код на месте',await p.locator('#code').inputValue()==='AB23CD');T('ссылка: один вход',await p.locator('.doors .door:visible').count()===1);await p.screenshot({path:SH+'/b-ref0.png'});await p.locator('#join').scrollIntoViewIfNeeded();await p.waitForTimeout(500);await p.locator('#join').screenshot({path:SH+'/b-ref.png'});T('ошибок нет',!p.er.length,p.er);await p.close();
+ const m=await open('index.html?ref=AB23CD',390,844);T('телефон: приглашение видно',await m.locator('.invbox').isVisible());T('телефон: код',await m.locator('#code').inputValue()==='AB23CD');await m.screenshot({path:SH+'/b-mref.png'});T('ошибок нет',!m.er.length,m.er);await m.close();
+ const n=await open('m.html',390,844);await n.locator('label.way').first().click();await n.locator('#code').fill('https://z.ru/?ref=AB23CD');await n.locator('#w1 .btn').click();T('телефон: ссылка',/AB23CD принят/.test(await n.locator('#w1 .ok').innerText()));await n.locator('#code').fill('йц');await n.locator('#w1 .btn').click();T('телефон: мусор',/Не похоже/.test(await n.locator('#w1 .ok').innerText()));await n.locator('#par').fill('10000');T('телефон: рубли',/2 000 баллов = 2 000 ₽/.test((await n.locator('#parub').innerText()).replace(/\u00a0/g,' ')),await n.locator('#parub').innerText());await n.locator('#join').screenshot({path:SH+'/b-mjoin.png'});T('ошибок нет',!n.er.length,n.er);await n.close()})();
+const E=(async()=>{for(const [w,h] of [[2560,1300],[1920,1080],[1280,720],[1024,700]]){const p=await open('d.html',w,h);const r=await p.evaluate(()=>{const q=s=>document.querySelector(s).getBoundingClientRect();const t=q('.ticker'),c=q('#pgrid');return[t.left,t.right,c.left,c.right,document.documentElement.scrollWidth-innerWidth].map(Math.round)});T('лента по ширине '+w,Math.abs(r[0]-r[2])<2&&Math.abs(r[1]-r[3])<2,r);T('без бокового сдвига '+w,r[4]<=0,r);if(w===2560||w===1024)await p.screenshot({path:`${SH}/b-${w}.png`});await p.close()}
+ const p=await open('d.html',1512,860,'light',{reducedMotion:'reduce'});await p.locator('.role[data-role=pro]').click();const q=await pos(p);T('без анимации: сразу наверху',q.pro[1]<71,q);await p.close()})();
+await Promise.all([A,B,C,D,E]);console.log('верно',ok,'нет',bad);await b.close()})()
